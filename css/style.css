@@ -155,7 +155,6 @@ article footer.entry-footer a { color: #333; }
 #colophon { margin: 0 10%; padding: 2.5em 0; border-top: 1px solid #b8ab94; text-align: center; }
 #colophon img { display: block; margin: 0 auto; }
 #colophon p { margin: 1.2em 0 0; font-size: .75em; color: #777; }
-#colophon .footer-quote { font-size: .9em; font-style: italic; text-wrap: balance; }
 
 /* ---------- lightbox (添付ファイルページ相当) ---------- */
 .lightbox {
@@ -184,5 +183,6 @@ article footer.entry-footer a { color: #333; }
   .main-navigation.toggled .menu { display: block; }
   .main-navigation .menu li { display: block; }
   #colophon { margin: 0 4%; }
+  .page .entry-content { font-size: .9em; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }

@@ -236,7 +236,7 @@ window.PAGES = [
  {
   "slug": "about",
   "title": "About",
-  "content": "<p>\"I am in blood<br>Stepp'd in so far that, should I wade no more,<br>Returning were as tedious as go o'er.\"<br>— Macbeth, Act 3, Scene 4</p>"
+  "content": "<p>God is not in time but beyond it,<br>in the eternal present of His being.<br>Meanwhile, you are nothing but a captive of time.</p>"
  }
 ];
 
