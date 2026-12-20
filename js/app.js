@@ -214,7 +214,10 @@
     var b = e.target.closest("[data-lang-switch]");
     if (b) switchLang(b);
     var n = e.target.closest("[data-note-to], [data-note-back]");
-    if (n) jumpNote(n);
+    if (n) return jumpNote(n);
+    // 注の行のどこを押しても本文へ戻る（リンクを押したときと、文字を選択したときは除く）
+    var li = e.target.closest(".ja-notes li");
+    if (li && !e.target.closest("a") && !String(window.getSelection())) jumpNote(li.querySelector("[data-note-back]"));
   });
   // 注番号 <-> 注 の行き来（一覧ページでも同じ記事の中だけで探す）
   function jumpNote(btn) {

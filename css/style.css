@@ -118,7 +118,8 @@ article[lang="zh-Hans"] .entry-content {
   font-size: .75em; line-height: 1.7; color: #777;
 }
 .ja-notes li { margin: .2em 0; }
-.ja-notes li { display: flex; align-items: baseline; gap: .4em; }
+.ja-notes li { display: flex; align-items: baseline; gap: .4em; cursor: pointer; }
+.ja-notes li:hover { color: #404040; }
 .ja-notes li button { flex: 0 0 1.8em; text-align: right; }
 .ai-note { margin: 1.5em 0 0; font-size: .7em; color: #999; }
 
