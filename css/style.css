@@ -94,10 +94,13 @@ article[lang="zh-Hans"] .entry-content {
 }
 .more-link { white-space: nowrap; }
 
+/* 固定ページ（About など） */
+.page .entry-content { text-align: center; }
+
 /* 目次 */
 .contents { list-style: none; max-width: 32em; margin: 1.5em auto 0; padding: 0; }
-.contents li { display: flex; gap: 1.5em; align-items: baseline; padding: .5em 0; border-bottom: 1px solid #ddd; }
-.contents time { flex: 0 0 9.5em; font-size: .8em; color: #777; }
+.contents li { display: flex; flex-direction: column-reverse; padding: .7em 0; border-bottom: 1px solid #ddd; text-align: center; }
+.contents time { font-size: .7em; color: #777; }
 .contents a[lang="zh-Hans"] { font-family: "Open Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 
 /* 日本語版の注記 */

@@ -123,7 +123,7 @@
     var pg = PAGES.find(function (p) { return p.slug === slug; });
     if (!pg) return notFound();
     document.title = pg.title + " - " + S.title;
-    return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">' + esc(pg.title) +
+    return '<article class="hentry page"><header class="entry-header"><h1 class="entry-title">' + esc(pg.title) +
       '</h1></header><div class="entry-content">' + body(pg.content) + "</div></article>";
   }
 
