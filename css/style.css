@@ -83,6 +83,15 @@ article[lang="zh-Hans"] {
 }
 .more-link { white-space: nowrap; }
 
+/* 日本語版の注記 */
+.note-ref { font-size: .65em; line-height: 0; color: #999; margin: 0 .1em; }
+.ja-notes {
+  margin: 2em 0 0; padding: 1em 0 0 2em; border-top: 1px solid #ddd;
+  font-size: .75em; line-height: 1.7; color: #777;
+}
+.ja-notes li { margin: .2em 0; }
+.ai-note { margin: 1.5em 0 0; font-size: .7em; color: #999; }
+
 /* 日本語 / 中文 の切り替えボタン */
 .lang-switch { margin: 1.5em 0 0; text-align: center; }
 .lang-switch button {

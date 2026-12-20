@@ -53,6 +53,12 @@
   var showJa = {};   // slug -> 日本語版を表示中か
   function hasJa(p) { return !!(p.ja && p.ja.content); }
   function postTitle(p) { return hasJa(p) && showJa[p.slug] && p.ja.title || p.title; }
+  // 日本語版の末尾：注記（ja.notes）と AI 翻訳の表記
+  function jaFooter(p) {
+    var notes = p.ja.notes || [];
+    return (notes.length ? '<ol class="ja-notes">' + notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ol>" : "") +
+      '<p class="ai-note">※AIにより翻訳</p>';
+  }
   function langButton(p) {
     if (!hasJa(p)) return "";
     var on = !!showJa[p.slug];
@@ -70,7 +76,7 @@
     return '<article class="hentry"' + (lang ? ' lang="' + esc(lang) + '"' : "") + ">" +
       '<header class="entry-header"><h1 class="entry-title">' + titleHTML + "</h1>" +
       '<div class="entry-meta"><time datetime="' + p.date + '">' + fmtDate(p.date) + "</time></div></header>" +
-      '<div class="entry-content">' + body(html) + "</div>" + langButton(p) + entryFooter(p) + "</article>";
+      '<div class="entry-content">' + body(html) + "</div>" + (ja ? jaFooter(p) : "") + langButton(p) + entryFooter(p) + "</article>";
   }
 
   function listView(posts, page, base, header) {
