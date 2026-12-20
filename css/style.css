@@ -101,12 +101,13 @@ article[lang="zh-Hans"] .entry-content {
 .contents a[lang="zh-Hans"] { font-family: "Open Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 
 /* 日本語版の注記 */
-.note-ref { font-size: .65em; line-height: 0; color: #999; margin: 0 .1em; }
+.note-ref { font-size: .65em; line-height: 0; color: #eb8b21; margin: 0 .1em; }
 .ja-notes {
   margin: 2em 0 0; padding: 1em 0 0 2em; border-top: 1px solid #ddd;
   font-size: .75em; line-height: 1.7; color: #777;
 }
 .ja-notes li { margin: .2em 0; }
+.ja-notes li::marker { color: #eb8b21; }
 .ai-note { margin: 1.5em 0 0; font-size: .7em; color: #999; }
 
 /* 日本語 / 中文 の切り替えボタン */
