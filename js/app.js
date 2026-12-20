@@ -120,6 +120,16 @@
       '</h1></header><div class="entry-content">' + body(pg.content) + "</div></article>";
   }
 
+  // 目次：全記事を新しい順に（POSTS は日付の新しい順に並んでいる）
+  function contentsView() {
+    document.title = "Contents - " + S.title;
+    return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">Contents</h1></header>' +
+      '<ul class="contents">' + POSTS.map(function (p) {
+        return '<li><time datetime="' + p.date + '">' + fmtDate(p.date) + '</time><a href="#/post/' + enc(p.slug) + '"' +
+          (p.lang ? ' lang="' + esc(p.lang) + '"' : "") + ">" + esc(p.title) + "</a></li>";
+      }).join("") + "</ul></article>";
+  }
+
   function galleryView() {
     document.title = "写真 - " + S.title;
     return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">写真</h1>' +
@@ -135,6 +145,7 @@
   // ---------- menu ----------
   function menuHref(m) {
     if (m.type === "page") return "#/page/" + enc(m.slug);
+    if (m.type === "contents") return "#/contents";
     if (m.type === "gallery") return "#/gallery";
     if (m.type === "link") return m.url;
     return "#/";
@@ -169,6 +180,7 @@
     if (!kind) html = listView(POSTS, page, "#", "");
     else if (kind === "post") html = singleView(arg);
     else if (kind === "page") html = pageView(arg);
+    else if (kind === "contents") html = contentsView();
     else if (kind === "gallery") html = galleryView();
     else html = notFound();
 

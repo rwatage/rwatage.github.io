@@ -84,6 +84,12 @@ article[lang="zh-Hans"] {
 }
 .more-link { white-space: nowrap; }
 
+/* 目次 */
+.contents { list-style: none; max-width: 32em; margin: 1.5em auto 0; padding: 0; }
+.contents li { display: flex; gap: 1.5em; align-items: baseline; padding: .5em 0; border-bottom: 1px solid #ddd; }
+.contents time { flex: 0 0 9.5em; font-size: .8em; color: #777; }
+.contents a[lang="zh-Hans"] { font-family: "Open Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+
 /* 日本語版の注記 */
 .note-ref { font-size: .65em; line-height: 0; color: #999; margin: 0 .1em; }
 .ja-notes {

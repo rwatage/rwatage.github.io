@@ -7,9 +7,10 @@ window.SITE = {
   postsPerPage: 5,          // 1ページに表示する記事数（設定 > 表示設定）
   excerptOnHome: true,      // トップでは <!--more--> までを表示（旧記事には無いので全文表示）
 
-  // グローバルメニュー。type: "home" | "page" | "gallery" | "link"
+  // グローバルメニュー。type: "home" | "contents" | "page" | "gallery" | "link"
   menu: [
     { label: "Home", type: "home" },
+    { label: "Contents", type: "contents" },
     { label: "About", type: "page", slug: "about" }
   ]
 };
