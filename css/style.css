@@ -95,7 +95,7 @@ article[lang="zh-Hans"] .entry-content {
 .more-link { white-space: nowrap; }
 
 /* 固定ページ（About など） */
-.page .entry-content { text-align: center; }
+.page .entry-content { text-align: center; font-style: italic; }
 
 /* 目次 */
 .contents { list-style: none; max-width: 32em; margin: 1.5em auto 0; padding: 0; }
