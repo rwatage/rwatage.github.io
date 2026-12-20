@@ -102,12 +102,21 @@ article[lang="zh-Hans"] .entry-content {
 
 /* 日本語版の注記 */
 .note-ref { font-size: .65em; line-height: 0; color: #eb8b21; margin: 0 .1em; }
+.note-ref button, .ja-notes button {
+  padding: 0; border: 0; background: none; font: inherit; line-height: inherit; color: #eb8b21; cursor: pointer;
+}
+.note-ref button { padding: 0 .3em; margin: 0 -.2em; }
+.note-ref button:hover, .ja-notes button:hover { text-decoration: underline; }
+.note-flash { animation: note-flash 1.6s ease-out; }
+@keyframes note-flash { from { background: #fbdcb8; } to { background: transparent; } }
 .ja-notes {
-  margin: 2em 0 0; padding: 1em 0 0 2em; border-top: 1px solid #ddd;
+  list-style: none;
+  margin: 2em 0 0; padding: 1em 0 0; border-top: 1px solid #ddd;
   font-size: .75em; line-height: 1.7; color: #777;
 }
 .ja-notes li { margin: .2em 0; }
-.ja-notes li::marker { color: #eb8b21; }
+.ja-notes li { display: flex; align-items: baseline; gap: .4em; }
+.ja-notes li button { flex: 0 0 1.8em; text-align: right; }
 .ai-note { margin: 1.5em 0 0; font-size: .7em; color: #999; }
 
 /* 日本語 / 中文 の切り替えボタン */

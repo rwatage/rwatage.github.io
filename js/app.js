@@ -53,8 +53,15 @@
   // 日本語版の末尾：注記（ja.notes）と AI 翻訳の表記
   function jaFooter(p) {
     var notes = p.ja.notes || [];
-    return (notes.length ? '<ol class="ja-notes">' + notes.map(function (n) { return "<li>" + n + "</li>"; }).join("") + "</ol>" : "") +
+    return (notes.length ? '<ol class="ja-notes">' + notes.map(function (n, i) {
+        return '<li><button type="button" data-note-back="' + (i + 1) + '" aria-label="本文の注' + (i + 1) + 'へ戻る">' + (i + 1) + ".</button><span>" + n + "</span></li>";
+      }).join("") + "</ol>" : "") +
       '<p class="ai-note">※AIにより翻訳</p>';
+  }
+  // 本文の注番号を、押すと注へ移動するボタンにする
+  function linkNotes(html) {
+    return html.replace(/<sup class="note-ref">(\d+)<\/sup>/g,
+      '<sup class="note-ref"><button type="button" data-note-to="$1" aria-label="注$1へ">$1</button></sup>');
   }
   function langButton(p) {
     if (!hasJa(p)) return "";
@@ -73,7 +80,7 @@
     return '<article class="hentry"' + (lang ? ' lang="' + esc(lang) + '"' : "") + ">" +
       '<header class="entry-header"><h1 class="entry-title">' + titleHTML + "</h1>" +
       '<div class="entry-meta"><time datetime="' + p.date + '">' + fmtDate(p.date) + "</time></div></header>" +
-      '<div class="entry-content">' + body(html) + "</div>" + (ja ? jaFooter(p) : "") + langButton(p) + entryFooter(p) + "</article>";
+      '<div class="entry-content">' + body(ja ? linkNotes(html) : html) + "</div>" + (ja ? jaFooter(p) : "") + langButton(p) + entryFooter(p) + "</article>";
   }
 
   function listView(posts, page, base, header) {
@@ -206,7 +213,19 @@
     if (f) openLB(+f.dataset.photo);
     var b = e.target.closest("[data-lang-switch]");
     if (b) switchLang(b);
+    var n = e.target.closest("[data-note-to], [data-note-back]");
+    if (n) jumpNote(n);
   });
+  // 注番号 <-> 注 の行き来（一覧ページでも同じ記事の中だけで探す）
+  function jumpNote(btn) {
+    var to = btn.dataset.noteTo, num = to || btn.dataset.noteBack;
+    var target = btn.closest("article").querySelector(to ? '[data-note-back="' + num + '"]' : '[data-note-to="' + num + '"]');
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    target.focus({ preventScroll: true });
+    var el = to ? target.parentNode : target;
+    el.classList.remove("note-flash"); void el.offsetWidth; el.classList.add("note-flash");
+  }
   function switchLang(btn) {
     var slug = btn.dataset.langSwitch, p = POSTS.find(function (x) { return x.slug === slug; });
     var single = location.hash.indexOf("#/post/") === 0;
