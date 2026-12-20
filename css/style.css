@@ -79,8 +79,18 @@ article.hentry { margin-bottom: 3em; }
   border: 1px dashed #ccc; background: #fafafa;
   color: #aaa; font-size: .8em; text-align: center; white-space: normal;
 }
+/* 記事：表題はゴシック体、本文は明朝体（中国語は宋体） */
 article[lang="zh-Hans"] {
   font-family: "Open Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+article[lang="ja"] .entry-title {
+  font-family: "Open Sans", "Hiragino Kaku Gothic ProN", Meiryo, "Noto Sans JP", sans-serif;
+}
+article[lang="ja"] .entry-content {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+article[lang="zh-Hans"] .entry-content {
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
 }
 .more-link { white-space: nowrap; }
 
