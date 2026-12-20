@@ -14,7 +14,7 @@ window.SITE = {
   ],
 
   // 画面下のウィジェット（表示順）
-  widgets: ["search", "recent", "archives"],
+  widgets: ["archives"],
 
   copyright: "Fake Plastic Trees"
 };

@@ -18,7 +18,6 @@
     return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
   }
   function fmtMonth(ym) { var p = ym.split("-"); return p[0] + "年" + (+p[1]) + "月"; }
-  function stripTags(h) { return h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); }
 
   function placeholder(p, i) {
     var h = p.hue != null ? p.hue : (i * 47) % 360;
@@ -132,7 +131,7 @@
   function notFound() {
     document.title = "ページが見つかりません - " + S.title;
     return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">お探しのページは見つかりませんでした</h1></header>' +
-      '<div class="entry-content"><p>リンクが切れているか、記事が移動した可能性があります。下の検索をお試しください。</p></div></article>';
+      '<div class="entry-content"><p>リンクが切れているか、記事が移動した可能性があります。<a href="#/">Home に戻る</a></p></div></article>';
   }
 
   // ---------- widgets ----------
@@ -143,14 +142,6 @@
   }
   function renderWidgets() {
     var W = {
-      search: function () {
-        return '<h3 class="widget-title">検索</h3><form id="searchForm" role="search"><input type="search" id="searchInput" placeholder="検索 …"></form>';
-      },
-      recent: function () {
-        return '<h3 class="widget-title">最近の投稿</h3><ul>' + POSTS.slice(0, 5).map(function (p) {
-          return '<li><a href="#/post/' + enc(p.slug) + '">' + esc(p.title) + "</a></li>";
-        }).join("") + "</ul>";
-      },
       archives: function () {
         var m = countBy(function (p) { return p.date.slice(0, 7); });
         return '<h3 class="widget-title">アーカイブ</h3><ul>' + Object.keys(m).sort().reverse().map(function (k) {
@@ -161,11 +152,6 @@
     $("secondary").innerHTML = (S.widgets || []).map(function (w) {
       return W[w] ? '<section class="widget">' + W[w]() + "</section>" : "";
     }).join("");
-    $("searchForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var q = $("searchInput").value.trim();
-      if (q) location.hash = "#/search/" + enc(q);
-    });
   }
 
   // ---------- menu ----------
@@ -209,11 +195,6 @@
     else if (kind === "date") {
       html = listView(POSTS.filter(function (p) { return p.date.indexOf(arg) === 0; }), page,
         "#/date/" + arg, "月別アーカイブ: <strong>" + fmtMonth(arg) + "</strong>");
-    } else if (kind === "search") {
-      var q = (arg || "").toLowerCase();
-      html = listView(POSTS.filter(function (p) {
-        return (p.title + " " + stripTags(p.content)).toLowerCase().indexOf(q) !== -1;
-      }), page, "#/search/" + enc(arg), "「<strong>" + esc(arg) + "</strong>」の検索結果");
     } else html = notFound();
 
     content.innerHTML = html;
