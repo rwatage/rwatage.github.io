@@ -229,6 +229,7 @@
   // ---------- start ----------
   $("siteTitle").textContent = S.title;
   $("siteDesc").textContent = S.description;
+  $("year").textContent = new Date().getFullYear();
   renderMenu();
   window.addEventListener("hashchange", route);
   route();
