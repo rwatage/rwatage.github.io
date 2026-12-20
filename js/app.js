@@ -17,8 +17,6 @@
     var p = d.split("-");
     return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
   }
-  function fmtMonth(ym) { var p = ym.split("-"); return p[0] + "年" + (+p[1]) + "月"; }
-
   function placeholder(p, i) {
     var h = p.hue != null ? p.hue : (i * 47) % 360;
     var svg =
@@ -134,26 +132,6 @@
       '<div class="entry-content"><p>リンクが切れているか、記事が移動した可能性があります。<a href="#/">Home に戻る</a></p></div></article>';
   }
 
-  // ---------- widgets ----------
-  function countBy(fn) {
-    var m = {};
-    POSTS.forEach(function (p) { [].concat(fn(p)).forEach(function (k) { m[k] = (m[k] || 0) + 1; }); });
-    return m;
-  }
-  function renderWidgets() {
-    var W = {
-      archives: function () {
-        var m = countBy(function (p) { return p.date.slice(0, 7); });
-        return '<h3 class="widget-title">アーカイブ</h3><ul>' + Object.keys(m).sort().reverse().map(function (k) {
-          return '<li><a href="#/date/' + k + '">' + fmtMonth(k) + "</a> (" + m[k] + ")</li>";
-        }).join("") + "</ul>";
-      }
-    };
-    $("secondary").innerHTML = (S.widgets || []).map(function (w) {
-      return W[w] ? '<section class="widget">' + W[w]() + "</section>" : "";
-    }).join("");
-  }
-
   // ---------- menu ----------
   function menuHref(m) {
     if (m.type === "page") return "#/page/" + enc(m.slug);
@@ -192,10 +170,7 @@
     else if (kind === "post") html = singleView(arg);
     else if (kind === "page") html = pageView(arg);
     else if (kind === "gallery") html = galleryView();
-    else if (kind === "date") {
-      html = listView(POSTS.filter(function (p) { return p.date.indexOf(arg) === 0; }), page,
-        "#/date/" + arg, "月別アーカイブ: <strong>" + fmtMonth(arg) + "</strong>");
-    } else html = notFound();
+    else html = notFound();
 
     content.innerHTML = html;
     markCurrentMenu();
@@ -254,9 +229,7 @@
   // ---------- start ----------
   $("siteTitle").textContent = S.title;
   $("siteDesc").textContent = S.description;
-  $("siteInfo").innerHTML = "&copy; " + new Date().getFullYear() + " " + esc(S.copyright || S.title);
   renderMenu();
-  renderWidgets();
   window.addEventListener("hashchange", route);
   route();
 })();

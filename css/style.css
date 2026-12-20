@@ -120,20 +120,10 @@ article footer.entry-footer a { color: #333; }
 .commentlist li { margin: .5em 0; padding: .4em .8em; background: #efefef; }
 .comment-meta { font-size: .8em; color: #777; display: flex; justify-content: space-between; }
 
-/* ---------- widgets (#secondary) ---------- */
-#secondary { margin: auto 10%; padding: 2em 0; border-top: 1px solid #aaa; text-align: center; }
-.widget {
-  width: 13em; margin: 0 1em 1em 0; padding: 5px;
-  display: inline-block; text-align: left; vertical-align: top;
-  font-size: .9em;
-}
-.widget-title { font-size: 1.1em; font-weight: 600; margin-bottom: .4em; }
-.widget ul { list-style: none; margin: 0; padding: 0; }
-.widget li { padding: 2px 0; }
-
 /* ---------- footer ---------- */
-#colophon { overflow: hidden; }
-#colophon .site-info { float: right; padding-right: 10%; font-size: .8em; margin-bottom: 10px; color: #777; }
+#colophon { margin: 0 10%; padding: 2.5em 0; border-top: 1px solid #aaa; text-align: center; }
+#colophon img { display: block; margin: 0 auto; }
+#colophon p { margin: 1.2em 0 0; font-size: .75em; color: #777; }
 
 /* ---------- lightbox (添付ファイルページ相当) ---------- */
 .lightbox {
@@ -161,7 +151,6 @@ article footer.entry-footer a { color: #333; }
   .main-navigation .menu { display: none; width: 100%; border-top: 0; }
   .main-navigation.toggled .menu { display: block; }
   .main-navigation .menu li { display: block; }
-  #secondary { margin: auto 4%; }
-  .widget { width: 100%; margin-right: 0; }
+  #colophon { margin: 0 4%; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }

@@ -11,10 +11,5 @@ window.SITE = {
   menu: [
     { label: "Home", type: "home" },
     { label: "About", type: "page", slug: "about" }
-  ],
-
-  // 画面下のウィジェット（表示順）
-  widgets: ["archives"],
-
-  copyright: "Fake Plastic Trees"
+  ]
 };
