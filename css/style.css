@@ -54,7 +54,7 @@ a:hover, a:focus, a:active { color: #228c80; text-decoration: underline; }
 
 article.hentry { margin-bottom: 3em; }
 .entry-header { text-align: center; }
-.entry-title { font-size: 1.8em; line-height: 1.4; }
+.entry-title { font-size: 1.45em; line-height: 1.4; text-wrap: balance; }
 .entry-title a { color: #000; }
 .entry-title a:hover { color: #333; }
 .entry-meta { font-size: .7em; color: #777; }
