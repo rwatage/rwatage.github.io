@@ -18,7 +18,7 @@ a:hover, a:focus, a:active { color: #228c80; text-decoration: underline; }
 /* ---------- header ---------- */
 #masthead { text-align: center; padding: 3.5em 8px 0; }
 .site-logo { display: block; margin: 0 auto 1.2em; }
-.site-title { font-size: 5em; line-height: 1.2; }
+.site-title { font-size: 3.6em; line-height: 1.2; }
 .site-title a, .site-title a:visited {
   font-family: "Josefin Slab", Cambria, Georgia, serif;
   color: #333;
@@ -147,7 +147,7 @@ article footer.entry-footer a { color: #333; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 600px) {
-  .site-title { font-size: 3.2em; }
+  .site-title { font-size: 2.6em; }
   .menu-toggle { display: block; }
   .main-navigation .menu { display: none; width: 100%; border-top: 0; }
   .main-navigation.toggled .menu { display: block; }
