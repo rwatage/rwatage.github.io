@@ -1,0 +1,153 @@
+/* WordPress テーマ「Mog」のデザインを参考にしたスタイル */
+* { box-sizing: border-box; }
+html { font-size: 62.5%; overflow-y: scroll; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: #404040;
+  font-family: "Open Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, Helvetica, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.8;
+}
+h1, h2, h3, h4, h5, h6 { font-weight: 400; margin: 0; }
+p { margin: 0 0 1.5em; }
+
+a { color: #eb8b21; text-decoration: none; }
+a:hover, a:focus, a:active { color: #228c80; text-decoration: underline; }
+
+/* ---------- header ---------- */
+#masthead { text-align: center; padding: 3.5em 8px 0; }
+.site-title { font-size: 5em; line-height: 1.2; }
+.site-title a, .site-title a:visited {
+  font-family: "Josefin Slab", Cambria, Georgia, serif;
+  color: #333;
+}
+.site-title a:hover { text-decoration: underline; color: #333; }
+.site-description { color: #777; font-style: italic; font-size: 1em; padding: .3em 0 1em; }
+
+.main-navigation .menu {
+  display: table;
+  margin: 0 auto; padding: 0;
+  list-style: none;
+  font-size: 1.3em;
+  border-top: 1px solid #aaa;
+  border-bottom: 1px solid #aaa;
+}
+.main-navigation .menu li { display: inline-block; padding: 5px 1em; transition: background-color .3s; }
+.main-navigation .menu li:hover { background-color: #aaa; }
+.main-navigation .menu a { color: #686868; }
+.main-navigation .menu li:hover a { color: #eee; }
+.main-navigation .menu li.current a { color: #333; }
+.main-navigation .menu li.current:hover a { color: #eee; }
+.menu-toggle {
+  display: none;
+  font: inherit; font-size: 1.4em;
+  width: 100%; padding: .3em; border: 0; cursor: pointer;
+  background: #aaa; color: #fff;
+}
+
+/* ---------- content ---------- */
+#primary { margin: 5em auto; max-width: 45em; padding: 0 8px; }
+.page-header { font-size: 1.2em; margin-bottom: 1.4em; padding-left: 1em; color: #777; }
+.page-header strong { color: #333; font-weight: 600; }
+
+article.hentry { margin-bottom: 3em; }
+.entry-header { text-align: center; }
+.entry-title { font-size: 1.8em; line-height: 1.4; }
+.entry-title a { color: #000; }
+.entry-title a:hover { color: #333; }
+.entry-meta { font-size: .7em; color: #777; }
+.entry-content { text-align: justify; margin-top: 1.2em; }
+.entry-content img { max-width: 100%; height: auto; }
+.entry-content h2 { font-size: 1.5em; margin: 1.2em 0 .6em; }
+.entry-content h3 { font-size: 1.3em; margin: 1.2em 0 .6em; }
+.entry-content blockquote {
+  margin: 0 0 1.5em; padding: .8em 1.5em;
+  font-style: italic; font-size: .9em;
+  border-top: 1px solid silver; border-bottom: 1px solid silver;
+  background: #f0f0f0;
+}
+.entry-content ul, .entry-content ol { margin: 0 0 1.5em 2em; padding: 0; }
+/* 旧記事では <pre> を改行を保つ段落として使っているので、等幅ではなく本文と同じ書体で表示 */
+.entry-content pre {
+  margin: 0 0 1em; padding: 0; background: none;
+  font: inherit; white-space: pre-wrap; word-break: break-word;
+}
+.entry-content .lost-image {
+  display: block; margin: .5em 0; padding: 1.2em;
+  border: 1px dashed #ccc; background: #fafafa;
+  color: #aaa; font-size: .8em; text-align: center; white-space: normal;
+}
+article[lang="zh-Hans"] {
+  font-family: "Open Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+.more-link { white-space: nowrap; }
+
+article footer.entry-footer { font-size: .8em; color: #777; margin-top: 1em; }
+article footer.entry-footer a { color: #333; }
+
+.post-nav { display: flex; justify-content: space-between; gap: 1em; margin: 0 0 1.5em; font-size: .9em; }
+.post-nav .next { text-align: right; margin-left: auto; }
+
+/* ---------- gallery (WordPress のギャラリー風) ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 1.5em; }
+.gallery figure { margin: 0; cursor: zoom-in; }
+.gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: opacity .3s; }
+.gallery img:hover { opacity: .8; }
+.gallery figcaption { font-size: .75em; text-align: center; color: #777; }
+
+/* ---------- comments (表示のみ) ---------- */
+.comments-title { margin: 1em 0 1em; font-size: 1.2em; }
+.commentlist { list-style: none; margin: 0 1em 1.5em; padding: 0; }
+.commentlist li { margin: .5em 0; padding: .4em .8em; background: #efefef; }
+.comment-meta { font-size: .8em; color: #777; display: flex; justify-content: space-between; }
+
+/* ---------- widgets (#secondary) ---------- */
+#secondary { margin: auto 10%; padding: 2em 0; border-top: 1px solid #aaa; text-align: center; }
+.widget {
+  width: 13em; margin: 0 1em 1em 0; padding: 5px;
+  display: inline-block; text-align: left; vertical-align: top;
+  font-size: .9em;
+}
+.widget-title { font-size: 1.1em; font-weight: 600; margin-bottom: .4em; }
+.widget ul { list-style: none; margin: 0; padding: 0; }
+.widget li { padding: 2px 0; }
+.widget input[type=search] {
+  width: 100%; padding: 4px 6px; font: inherit;
+  border: 1px solid #ccc; border-radius: 3px; color: #666;
+}
+
+/* ---------- footer ---------- */
+#colophon { overflow: hidden; }
+#colophon .site-info { float: right; padding-right: 10%; font-size: .8em; margin-bottom: 10px; color: #777; }
+
+/* ---------- lightbox (添付ファイルページ相当) ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(245,245,245,.97);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .25s;
+}
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lb-figure { margin: 0; text-align: center; }
+.lb-figure img { max-width: 86vw; max-height: 82vh; box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+.lb-figure figcaption { color: #777; font-style: italic; margin-top: .6em; }
+.lb-nav, .lb-close {
+  position: absolute; border: 0; background: none; cursor: pointer;
+  color: #aaa; font-size: 4em; line-height: 1; padding: .2em .4em;
+}
+.lb-nav:hover, .lb-close:hover { color: #eb8b21; }
+.lb-prev { left: 0; } .lb-next { right: 0; }
+.lb-close { top: 0; right: 0; font-size: 3em; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  .site-title { font-size: 3.2em; }
+  .menu-toggle { display: block; }
+  .main-navigation .menu { display: none; width: 100%; border-top: 0; }
+  .main-navigation.toggled .menu { display: block; }
+  .main-navigation .menu li { display: block; }
+  #secondary { margin: auto 4%; }
+  .widget { width: 100%; margin-right: 0; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
