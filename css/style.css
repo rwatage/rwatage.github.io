@@ -83,6 +83,15 @@ article[lang="zh-Hans"] {
 }
 .more-link { white-space: nowrap; }
 
+/* 日本語 / 中文 の切り替えボタン */
+.lang-switch { margin: 1.5em 0 0; text-align: center; }
+.lang-switch button {
+  padding: .3em 1.4em; font: inherit; font-size: .8em; color: #686868;
+  background: none; border: 1px solid #ccc; border-radius: 3px; cursor: pointer;
+  transition: background-color .3s, color .3s;
+}
+.lang-switch button:hover { background: #aaa; color: #fff; }
+
 article footer.entry-footer { font-size: .8em; color: #777; margin-top: 1em; }
 article footer.entry-footer a { color: #333; }
 

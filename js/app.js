@@ -49,16 +49,28 @@
     return out.length ? '<footer class="entry-footer">' + out.join(" | ") + "</footer>" : "";
   }
 
+  // 日本語訳（記事の ja: { title, content }）。本文がある記事にだけ切り替えボタンを出す
+  var showJa = {};   // slug -> 日本語版を表示中か
+  function hasJa(p) { return !!(p.ja && p.ja.content); }
+  function postTitle(p) { return hasJa(p) && showJa[p.slug] && p.ja.title || p.title; }
+  function langButton(p) {
+    if (!hasJa(p)) return "";
+    var on = !!showJa[p.slug];
+    return '<p class="lang-switch"><button type="button" data-lang-switch="' + esc(p.slug) + '" lang="' +
+      (on ? esc(p.lang || "zh-Hans") + '">中文' : 'ja">日本語') + "</button></p>";
+  }
+
   function article(p, single) {
-    var html = p.content, more = html.indexOf("<!--more-->");
+    var ja = hasJa(p) && showJa[p.slug], title = postTitle(p), lang = ja ? "ja" : p.lang;
+    var html = ja ? p.ja.content : p.content, more = html.indexOf("<!--more-->");
     if (!single && S.excerptOnHome && more !== -1) {
       html = html.slice(0, more) + '<p><a class="more-link" href="#/post/' + enc(p.slug) + '">続きを読む &rarr;</a></p>';
     }
-    var titleHTML = single ? esc(p.title) : '<a href="#/post/' + enc(p.slug) + '" rel="bookmark">' + esc(p.title) + "</a>";
-    return '<article class="hentry"' + (p.lang ? ' lang="' + esc(p.lang) + '"' : "") + ">" +
+    var titleHTML = single ? esc(title) : '<a href="#/post/' + enc(p.slug) + '" rel="bookmark">' + esc(title) + "</a>";
+    return '<article class="hentry"' + (lang ? ' lang="' + esc(lang) + '"' : "") + ">" +
       '<header class="entry-header"><h1 class="entry-title">' + titleHTML + "</h1>" +
       '<div class="entry-meta"><time datetime="' + p.date + '">' + fmtDate(p.date) + "</time></div></header>" +
-      '<div class="entry-content">' + body(html) + "</div>" + entryFooter(p) + "</article>";
+      '<div class="entry-content">' + body(html) + "</div>" + langButton(p) + entryFooter(p) + "</article>";
   }
 
   function listView(posts, page, base, header) {
@@ -93,7 +105,7 @@
             "</b><span>" + fmtDate(c.date.slice(0, 10)) + "</span></div><p>" + esc(c.text) + "</p></li>";
         }).join("") + "</ol>";
     }
-    document.title = p.title + " - " + S.title;
+    document.title = postTitle(p) + " - " + S.title;
     return html;
   }
 
@@ -218,7 +230,21 @@
   content.addEventListener("click", function (e) {
     var f = e.target.closest("[data-photo]");
     if (f) openLB(+f.dataset.photo);
+    var b = e.target.closest("[data-lang-switch]");
+    if (b) switchLang(b);
   });
+  function switchLang(btn) {
+    var slug = btn.dataset.langSwitch, p = POSTS.find(function (x) { return x.slug === slug; });
+    var single = location.hash.indexOf("#/post/") === 0;
+    showJa[slug] = !showJa[slug];
+    var tmp = document.createElement("div");
+    tmp.innerHTML = article(p, single);
+    var next = tmp.firstChild;
+    btn.closest("article").replaceWith(next);
+    if (single) document.title = postTitle(p) + " - " + S.title;
+    next.querySelector("[data-lang-switch]").focus({ preventScroll: true });
+    next.scrollIntoView();   // 切り替えた記事の先頭から読めるように
+  }
   $("lbPrev").addEventListener("click", function () { showPhoto(lbIndex - 1); });
   $("lbNext").addEventListener("click", function () { showPhoto(lbIndex + 1); });
   $("lbClose").addEventListener("click", closeLB);
