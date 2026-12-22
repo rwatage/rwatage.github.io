@@ -40,12 +40,6 @@ a:hover, a:focus, a:active { color: #228c80; text-decoration: underline; }
 .main-navigation .menu li:hover a { color: #eee; }
 .main-navigation .menu li.current a { color: #333; }
 .main-navigation .menu li.current:hover a { color: #eee; }
-.menu-toggle {
-  display: none;
-  font: inherit; font-size: 1.4em;
-  width: 100%; padding: .3em; border: 0; cursor: pointer;
-  background: #b3a58c; color: #fff;
-}
 
 /* ---------- content ---------- */
 #primary { margin: 5em auto; max-width: 45em; padding: 0 8px; }
@@ -178,11 +172,13 @@ article footer.entry-footer a { color: #333; }
 /* ---------- small screens ---------- */
 @media (max-width: 600px) {
   .site-title { font-size: 2.6em; }
-  .menu-toggle { display: block; }
-  .main-navigation .menu { display: none; width: 100%; border-top: 0; }
-  .main-navigation.toggled .menu { display: block; }
-  .main-navigation .menu li { display: block; }
+  .main-navigation .menu { font-size: 1.05em; }
+  .main-navigation .menu li { padding: 4px .8em; }
   #colophon { margin: 0 4%; }
   .page .entry-content { font-size: .9em; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 360px) {
+  .site-title { font-size: 2.2em; }
 }

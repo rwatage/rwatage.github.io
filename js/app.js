@@ -10,13 +10,13 @@
   // ブラウザの第一言語が日本語なら日本語モード（記事は日本語版で開く）、それ以外は英語モード（記事は原文）
   var JA = /^ja\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "");
   var T = JA ? {
-    menu: "≡ メニュー", more: "続きを読む", older: "古い記事", newer: "新しい記事", none: "該当する記事は見つかりませんでした。",
+    more: "続きを読む", older: "古い記事", newer: "新しい記事", none: "該当する記事は見つかりませんでした。",
     comments: function (n) { return "コメント " + n + "件"; }, commentsOn: function (t, n) { return "「" + t + "」への" + n + "件のコメント"; },
     contents: "Contents", photos: "写真", count: function (n) { return n + " 枚"; },
     nfTitle: "ページが見つかりません", nfHead: "お探しのページは見つかりませんでした", nfText: "リンクが切れているか、記事が移動した可能性があります。", nfHome: "ホームに戻る",
     prev: "前へ", next: "次へ", close: "閉じる"
   } : {
-    menu: "≡ Menu", more: "Continue reading", older: "Older posts", newer: "Newer posts", none: "No posts found.",
+    more: "Continue reading", older: "Older posts", newer: "Newer posts", none: "No posts found.",
     comments: function (n) { return n + (n === 1 ? " comment" : " comments"); }, commentsOn: function (t, n) { return n + (n === 1 ? " comment" : " comments") + " on \u201c" + t + "\u201d"; },
     contents: "Contents", photos: "Photos", count: function (n) { return n + " photos"; },
     nfTitle: "Page not found", nfHead: "Page not found", nfText: "The link may be broken, or the post may have moved.", nfHome: "Back to Home",
@@ -181,10 +181,6 @@
     $("menu").innerHTML = S.menu.map(function (m) {
       return '<li><a href="' + esc(menuHref(m)) + '">' + esc(label(m)) + "</a></li>";
     }).join("");
-    $("menuToggle").addEventListener("click", function () {
-      var nav = this.parentNode, on = nav.classList.toggle("toggled");
-      this.setAttribute("aria-expanded", on);
-    });
   }
   function markCurrentMenu() {
     var h = location.hash || "#/";
@@ -192,7 +188,6 @@
       var a = li.firstChild.getAttribute("href");
       li.classList.toggle("current", a === h || (a !== "#/" && h.indexOf(a + "/") === 0));
     });
-    document.querySelector(".main-navigation").classList.remove("toggled");
   }
 
   // ---------- router ----------
@@ -282,7 +277,6 @@
 
   // ---------- start ----------
   document.documentElement.lang = JA ? "ja" : "en";
-  $("menuToggle").textContent = T.menu;
   $("lbPrev").setAttribute("aria-label", T.prev);
   $("lbNext").setAttribute("aria-label", T.next);
   $("lbClose").setAttribute("aria-label", T.close);
