@@ -11,6 +11,6 @@ window.SITE = {
   menu: [
     { label: "Home", ja: "ホーム", type: "home" },
     { label: "Contents", ja: "目次", type: "contents" },
-    { label: "About", ja: "このブログについて", type: "page", slug: "about" }
+    { label: "About", type: "page", slug: "about" }
   ]
 };
