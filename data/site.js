@@ -9,8 +9,8 @@ window.SITE = {
 
   // グローバルメニュー。ja は日本語のブラウザで表示する名前。type: "home" | "contents" | "page" | "gallery" | "link"
   menu: [
-    { label: "Home", ja: "ホーム", type: "home" },
-    { label: "Contents", ja: "目次", type: "contents" },
+    { label: "Home", type: "home" },
+    { label: "Contents", type: "contents" },
     { label: "About", type: "page", slug: "about" }
   ]
 };

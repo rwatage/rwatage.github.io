@@ -12,7 +12,7 @@
   var T = JA ? {
     menu: "≡ メニュー", more: "続きを読む", older: "古い記事", newer: "新しい記事", none: "該当する記事は見つかりませんでした。",
     comments: function (n) { return "コメント " + n + "件"; }, commentsOn: function (t, n) { return "「" + t + "」への" + n + "件のコメント"; },
-    contents: "目次", photos: "写真", count: function (n) { return n + " 枚"; },
+    contents: "Contents", photos: "写真", count: function (n) { return n + " 枚"; },
     nfTitle: "ページが見つかりません", nfHead: "お探しのページは見つかりませんでした", nfText: "リンクが切れているか、記事が移動した可能性があります。", nfHome: "ホームに戻る",
     prev: "前へ", next: "次へ", close: "閉じる"
   } : {
