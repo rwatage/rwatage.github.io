@@ -6,6 +6,25 @@
   var $ = function (id) { return document.getElementById(id); };
   var content = $("content");
 
+  // ---------- 表示言語 ----------
+  // ブラウザの第一言語が日本語なら日本語モード（記事は日本語版で開く）、それ以外は英語モード（記事は原文）
+  var JA = /^ja\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "");
+  var T = JA ? {
+    menu: "≡ メニュー", more: "続きを読む", older: "古い記事", newer: "新しい記事", none: "該当する記事は見つかりませんでした。",
+    comments: function (n) { return "コメント " + n + "件"; }, commentsOn: function (t, n) { return "「" + t + "」への" + n + "件のコメント"; },
+    contents: "目次", photos: "写真", count: function (n) { return n + " 枚"; },
+    nfTitle: "ページが見つかりません", nfHead: "お探しのページは見つかりませんでした", nfText: "リンクが切れているか、記事が移動した可能性があります。", nfHome: "ホームに戻る",
+    prev: "前へ", next: "次へ", close: "閉じる"
+  } : {
+    menu: "≡ Menu", more: "Continue reading", older: "Older posts", newer: "Newer posts", none: "No posts found.",
+    comments: function (n) { return n + (n === 1 ? " comment" : " comments"); }, commentsOn: function (t, n) { return n + (n === 1 ? " comment" : " comments") + " on \u201c" + t + "\u201d"; },
+    contents: "Contents", photos: "Photos", count: function (n) { return n + " photos"; },
+    nfTitle: "Page not found", nfHead: "Page not found", nfText: "The link may be broken, or the post may have moved.", nfHome: "Back to Home",
+    prev: "Previous", next: "Next", close: "Close"
+  };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function label(x) { return JA && x.ja ? x.ja : x.label || x.title; }   // メニュー・固定ページの日本語名（ja）
+
   // ---------- helpers ----------
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -15,7 +34,7 @@
   function enc(s) { return encodeURIComponent(s); }
   function fmtDate(d) {
     var p = d.split("-");
-    return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
+    return JA ? p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日" : MONTHS[p[1] - 1] + " " + (+p[2]) + ", " + p[0];
   }
   function placeholder(p, i) {
     var h = p.hue != null ? p.hue : (i * 47) % 360;
@@ -42,14 +61,15 @@
   // ---------- templates ----------
   function entryFooter(p) {
     var out = [];
-    if (p.comments && p.comments.length) out.push('<a href="#/post/' + enc(p.slug) + '">コメント ' + p.comments.length + "件</a>");
+    if (p.comments && p.comments.length) out.push('<a href="#/post/' + enc(p.slug) + '">' + T.comments(p.comments.length) + "</a>");
     return out.length ? '<footer class="entry-footer">' + out.join(" | ") + "</footer>" : "";
   }
 
   // 日本語訳（記事の ja: { title, content }）。本文がある記事にだけ切り替えボタンを出す
-  var showJa = {};   // slug -> 日本語版を表示中か
+  var showJa = {};   // slug -> ボタンで切り替えた結果。未設定ならモードに従う（日本語モードなら日本語版）
   function hasJa(p) { return !!(p.ja && p.ja.content); }
-  function postTitle(p) { return hasJa(p) && showJa[p.slug] && p.ja.title || p.title; }
+  function isJa(p) { return hasJa(p) && (p.slug in showJa ? showJa[p.slug] : JA); }
+  function postTitle(p) { return isJa(p) && p.ja.title || p.title; }
   // 日本語版の末尾：注記（ja.notes）と AI 翻訳の表記
   function jaFooter(p) {
     var notes = p.ja.notes || [];
@@ -65,16 +85,16 @@
   }
   function langButton(p) {
     if (!hasJa(p)) return "";
-    var on = !!showJa[p.slug];
-    return '<p class="lang-switch"><button type="button" data-lang-switch="' + esc(p.slug) + '" lang="' +
-      (on ? esc(p.lang || "zh-Hans") + '">中文' : 'ja">日本語') + "</button></p>";
+    // 日本語版を表示中：日本語モードでは「原文」、英語モードでは「中文」。原文を表示中：「日本語」
+    var lbl = !isJa(p) ? 'ja">日本語' : JA ? 'ja">原文' : esc(p.lang || "zh-Hans") + '">中文';
+    return '<p class="lang-switch"><button type="button" data-lang-switch="' + esc(p.slug) + '" lang="' + lbl + "</button></p>";
   }
 
   function article(p, single) {
-    var ja = hasJa(p) && showJa[p.slug], title = postTitle(p), lang = ja ? "ja" : p.lang;
+    var ja = isJa(p), title = postTitle(p), lang = ja ? "ja" : p.lang;
     var html = ja ? p.ja.content : p.content, more = html.indexOf("<!--more-->");
     if (!single && S.excerptOnHome && more !== -1) {
-      html = html.slice(0, more) + '<p><a class="more-link" href="#/post/' + enc(p.slug) + '">続きを読む &rarr;</a></p>';
+      html = html.slice(0, more) + '<p><a class="more-link" href="#/post/' + enc(p.slug) + '">' + T.more + ' &rarr;</a></p>';
     }
     var titleHTML = single ? esc(title) : '<a href="#/post/' + enc(p.slug) + '" rel="bookmark">' + esc(title) + "</a>";
     return '<article class="hentry"' + (lang ? ' lang="' + esc(lang) + '"' : "") + ">" +
@@ -88,12 +108,12 @@
     var pages = Math.max(1, Math.ceil(posts.length / per));
     page = Math.min(Math.max(1, page), pages);
     var html = header ? '<header class="page-header">' + header + "</header>" : "";
-    if (!posts.length) return html + '<article class="hentry"><div class="entry-content"><p>該当する記事は見つかりませんでした。</p></div></article>';
+    if (!posts.length) return html + '<article class="hentry"><div class="entry-content"><p>' + T.none + '</p></div></article>';
     posts.slice((page - 1) * per, page * per).forEach(function (p) { html += article(p, false); });
     if (pages > 1) {
       html += '<nav class="post-nav">';
-      if (page < pages) html += '<span class="prev"><a href="' + base + "/p/" + (page + 1) + '">&larr; 古い記事</a></span>';
-      if (page > 1) html += '<span class="next"><a href="' + (page - 1 === 1 ? base : base + "/p/" + (page - 1)) + '">新しい記事 &rarr;</a></span>';
+      if (page < pages) html += '<span class="prev"><a href="' + base + "/p/" + (page + 1) + '">&larr; ' + T.older + '</a></span>';
+      if (page > 1) html += '<span class="next"><a href="' + (page - 1 === 1 ? base : base + "/p/" + (page - 1)) + '">' + T.newer + ' &rarr;</a></span>';
       html += "</nav>";
     }
     return html;
@@ -104,12 +124,12 @@
     if (i === -1) return notFound();
     var p = POSTS[i], older = POSTS[i + 1], newer = POSTS[i - 1];
     var html = '<nav class="post-nav">' +
-      (older ? '<span class="prev"><a href="#/post/' + enc(older.slug) + '">&larr; ' + esc(older.title) + "</a></span>" : "") +
-      (newer ? '<span class="next"><a href="#/post/' + enc(newer.slug) + '">' + esc(newer.title) + " &rarr;</a></span>" : "") +
+      (older ? '<span class="prev"><a href="#/post/' + enc(older.slug) + '">&larr; ' + esc(postTitle(older)) + "</a></span>" : "") +
+      (newer ? '<span class="next"><a href="#/post/' + enc(newer.slug) + '">' + esc(postTitle(newer)) + " &rarr;</a></span>" : "") +
       "</nav>";
     html += article(p, true);
     if (p.comments && p.comments.length) {
-      html += '<h2 class="comments-title">「' + esc(p.title) + "」への" + p.comments.length + '件のコメント</h2><ol class="commentlist">' +
+      html += '<h2 class="comments-title">' + esc(T.commentsOn(postTitle(p), p.comments.length)) + '</h2><ol class="commentlist">' +
         p.comments.map(function (c) {
           return '<li><div class="comment-meta"><b>' + esc(c.author) + (c.replyTo ? " &rarr; " + esc(c.replyTo) : "") +
             "</b><span>" + fmtDate(c.date.slice(0, 10)) + "</span></div><p>" + esc(c.text) + "</p></li>";
@@ -122,31 +142,31 @@
   function pageView(slug) {
     var pg = PAGES.find(function (p) { return p.slug === slug; });
     if (!pg) return notFound();
-    document.title = pg.title + " - " + S.title;
-    return '<article class="hentry page"><header class="entry-header"><h1 class="entry-title">' + esc(pg.title) +
+    document.title = label(pg) + " - " + S.title;
+    return '<article class="hentry page"><header class="entry-header"><h1 class="entry-title">' + esc(label(pg)) +
       '</h1></header><div class="entry-content">' + body(pg.content) + "</div></article>";
   }
 
   // 目次：全記事を新しい順に（POSTS は日付の新しい順に並んでいる）
   function contentsView() {
-    document.title = "Contents - " + S.title;
-    return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">Contents</h1></header>' +
+    document.title = T.contents + " - " + S.title;
+    return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">' + T.contents + "</h1></header>" +
       '<ul class="contents">' + POSTS.map(function (p) {
         return '<li><time datetime="' + p.date + '">' + fmtDate(p.date) + '</time><a href="#/post/' + enc(p.slug) + '"' +
-          (p.lang ? ' lang="' + esc(p.lang) + '"' : "") + ">" + esc(p.title) + "</a></li>";
+          ' lang="' + esc(isJa(p) ? "ja" : p.lang || "") + '">' + esc(postTitle(p)) + "</a></li>";
       }).join("") + "</ul></article>";
   }
 
   function galleryView() {
-    document.title = "写真 - " + S.title;
-    return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">写真</h1>' +
-      '<div class="entry-meta">' + PHOTOS.length + ' 枚</div></header><div class="entry-content">' + galleryHTML() + "</div></article>";
+    document.title = T.photos + " - " + S.title;
+    return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">' + T.photos + "</h1>" +
+      '<div class="entry-meta">' + T.count(PHOTOS.length) + '</div></header><div class="entry-content">' + galleryHTML() + "</div></article>";
   }
 
   function notFound() {
-    document.title = "ページが見つかりません - " + S.title;
-    return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">お探しのページは見つかりませんでした</h1></header>' +
-      '<div class="entry-content"><p>リンクが切れているか、記事が移動した可能性があります。<a href="#/">Home に戻る</a></p></div></article>';
+    document.title = T.nfTitle + " - " + S.title;
+    return '<article class="hentry"><header class="entry-header"><h1 class="entry-title">' + T.nfHead + "</h1></header>" +
+      '<div class="entry-content"><p>' + T.nfText + ' <a href="#/">' + T.nfHome + "</a></p></div></article>";
   }
 
   // ---------- menu ----------
@@ -159,7 +179,7 @@
   }
   function renderMenu() {
     $("menu").innerHTML = S.menu.map(function (m) {
-      return '<li><a href="' + esc(menuHref(m)) + '">' + esc(m.label) + "</a></li>";
+      return '<li><a href="' + esc(menuHref(m)) + '">' + esc(label(m)) + "</a></li>";
     }).join("");
     $("menuToggle").addEventListener("click", function () {
       var nav = this.parentNode, on = nav.classList.toggle("toggled");
@@ -232,7 +252,7 @@
   function switchLang(btn) {
     var slug = btn.dataset.langSwitch, p = POSTS.find(function (x) { return x.slug === slug; });
     var single = location.hash.indexOf("#/post/") === 0;
-    showJa[slug] = !showJa[slug];
+    showJa[slug] = !isJa(p);
     var tmp = document.createElement("div");
     tmp.innerHTML = article(p, single);
     var next = tmp.firstChild;
@@ -261,6 +281,11 @@
   });
 
   // ---------- start ----------
+  document.documentElement.lang = JA ? "ja" : "en";
+  $("menuToggle").textContent = T.menu;
+  $("lbPrev").setAttribute("aria-label", T.prev);
+  $("lbNext").setAttribute("aria-label", T.next);
+  $("lbClose").setAttribute("aria-label", T.close);
   $("siteTitle").textContent = S.title;
   $("siteDesc").textContent = S.description;
   $("year").textContent = new Date().getFullYear();

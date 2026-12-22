@@ -236,6 +236,7 @@ window.PAGES = [
  {
   "slug": "about",
   "title": "About",
+  "ja": "このブログについて",
   "content": "<p>God is not in time but beyond it,<br>in the eternal present of His being.<br>Meanwhile, you are nothing but a captive of time.</p>"
  }
 ];
