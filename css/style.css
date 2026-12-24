@@ -88,8 +88,12 @@ article[lang="zh-Hans"] .entry-content {
 }
 .more-link { white-space: nowrap; }
 
-/* 記事の中の手紙：斜体 */
+/* 記事の中の手紙：日本語版は斜体、中国語の原文は正楷（楷体のない端末では LXGW WenKai） */
 .letter { margin: 2em 0; font-style: italic; }
+article[lang="zh-Hans"] .letter {
+  font-style: normal; font-size: 1.05em;
+  font-family: KaiTi, STKaiti, "Kaiti SC", "Kaiti TC", "BiauKai", "LXGW WenKai TC", serif;
+}
 
 /* 固定ページ（About など） */
 .page .entry-content { text-align: center; font-style: italic; }
