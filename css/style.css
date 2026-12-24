@@ -88,6 +88,11 @@ article[lang="zh-Hans"] .entry-content {
 }
 .more-link { white-space: nowrap; }
 
+/* 記事の中の手紙：手書き風の書体 */
+article[lang="zh-Hans"] .letter { font-family: "Long Cang", "Noto Serif SC", cursive; font-size: 1.25em; line-height: 1.7; }
+article[lang="ja"] .letter { font-family: "Klee One", "Noto Serif JP", cursive; }
+.letter { margin: 2em 0; }
+
 /* 固定ページ（About など） */
 .page .entry-content { text-align: center; font-style: italic; }
 
