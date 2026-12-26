@@ -97,7 +97,7 @@ article[lang="zh-Hans"] .letter {
 }
 
 /* 固定ページ（About など） */
-.page .entry-content { text-align: center; font-style: italic; }
+.page .entry-content { text-align: center; font-style: italic; font-family: "Courier New", Courier, monospace; }
 
 /* 目次 */
 .contents { list-style: none; max-width: 32em; margin: 1.5em auto 0; padding: 0; }
@@ -183,7 +183,7 @@ article footer.entry-footer a { color: #333; }
   .main-navigation .menu { font-size: 1.05em; }
   .main-navigation .menu li { padding: 4px .8em; }
   #colophon { margin: 0 4%; }
-  .page .entry-content { font-size: .9em; }
+  .page .entry-content { font-size: min(.9em, 2.75vw); }  /* 等幅なので、スマホでも各行が折り返さない大きさに */
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }
 
