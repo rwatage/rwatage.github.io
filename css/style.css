@@ -31,6 +31,7 @@ a:hover, a:focus, a:active { color: #228c80; text-decoration: underline; }
   margin: 0 auto; padding: 0;
   list-style: none;
   font-size: 1.3em;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
   border-top: 1px solid #b8ab94;
   border-bottom: 1px solid #b8ab94;
 }
