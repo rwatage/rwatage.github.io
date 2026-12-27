@@ -98,6 +98,7 @@ article[lang="zh-Hans"] .letter {
 
 /* 固定ページ（About など） */
 .page .entry-content { text-align: center; font-style: italic; font-family: "Courier New", Courier, monospace; font-size: 1.25em; }
+.page .entry-content p { margin: 0; text-wrap: balance; }  /* 1行ずつの段落。折り返すときは長さをそろえる */
 
 /* 目次 */
 .contents { list-style: none; max-width: 32em; margin: 1.5em auto 0; padding: 0; }
@@ -183,7 +184,7 @@ article footer.entry-footer a { color: #333; }
   .main-navigation .menu { font-size: 1.05em; }
   .main-navigation .menu li { padding: 4px .8em; }
   #colophon { margin: 0 4%; }
-  .page .entry-content { font-size: min(1.1em, 3.1vw); }  /* 等幅なので、スマホでも各行が折り返さない大きさに */
+  .page .entry-content { font-size: 1.15em; }  /* スマホでは折り返してよい */
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }
 
