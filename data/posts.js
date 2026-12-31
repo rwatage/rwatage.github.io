@@ -265,7 +265,7 @@ window.PAGES = [
  {
   "slug": "about",
   "title": "About",
-  "content": "<p>God is not in time but beyond it,</p>\n<p>in the eternal present of His being.</p>\n<p>Meanwhile, you are nothing but a captive of time.</p>"
+  "content": "<img class=\"about-img\" src=\"images/about.png\" alt=\"\" width=\"600\" height=\"600\">\n<p>God is not in time but beyond it,</p>\n<p>in the eternal present of His being.</p>\n<p>Meanwhile, you are nothing but a captive of time.</p>"
  }
 ];
 
