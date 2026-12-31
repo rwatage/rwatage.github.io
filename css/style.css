@@ -94,6 +94,12 @@ article[lang="zh-Hans"] .entry-content {
 article[lang="ja"] .entry-content p:not([style*="text-align"]) { text-indent: 1em; }
 article[lang="ja"] .letter p:first-child { text-indent: 0; }
 .letter { margin: 2em 0; font-style: italic; }
+/* 手紙：便箋のような薄い罫線。行の高さ（1.8em）ごとに線を引き、段落のあいだもちょうど 1 行分あける */
+.letter {
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.8em - 1px), rgba(150, 128, 96, .28) calc(1.8em - 1px), rgba(150, 128, 96, .28) 1.8em);
+}
+.letter p { margin: 0 0 1.8em; }
+.letter p:last-child { margin-bottom: 0; }
 article[lang="zh-Hans"] .letter {
   font-style: normal; font-size: 1.05em;
   font-family: KaiTi, STKaiti, "Kaiti SC", "Kaiti TC", "BiauKai", "LXGW WenKai TC", serif;
