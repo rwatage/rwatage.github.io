@@ -89,7 +89,7 @@ article[lang="zh-Hans"] .entry-content {
 }
 .more-link { white-space: nowrap; }
 
-/* 記事の中の手紙：日本語版は斜体、中国語の原文は正楷（楷体のない端末では LXGW WenKai） */
+/* 記事の中の手紙：日本語版は斜体、中国語の原文は行書（Zhi Mang Xing 志莽行书） */
 /* 日本語版：段落の頭を一字下げ。中央揃え・右寄せの段落（詩、署名）は下げない。手紙の宛名も下げない */
 article[lang="ja"] .entry-content p:not([style*="text-align"]) { text-indent: 1em; }
 article[lang="ja"] .letter p:first-child { text-indent: 0; }
@@ -101,8 +101,8 @@ article[lang="ja"] .letter p:first-child { text-indent: 0; }
 .letter p { margin: 0 0 1.8em; }
 .letter p:last-child { margin-bottom: 0; }
 article[lang="zh-Hans"] .letter {
-  font-style: normal; font-size: 1.05em;
-  font-family: KaiTi, STKaiti, "Kaiti SC", "Kaiti TC", "BiauKai", "LXGW WenKai TC", serif;
+  font-style: normal; font-size: 1.25em;
+  font-family: "Zhi Mang Xing", "Xingkai SC", STXingkai, KaiTi, STKaiti, serif;
 }
 
 /* 固定ページ（About など） */
