@@ -93,6 +93,8 @@ article[lang="zh-Hans"] .entry-content {
 /* 日本語版：段落の頭を一字下げ。中央揃え・右寄せの段落（詩、署名）は下げない。手紙の宛名も下げない */
 article[lang="ja"] .entry-content p:not([style*="text-align"]) { text-indent: 1em; }
 article[lang="ja"] .letter p:first-child { text-indent: 0; }
+/* 記事の中の点線の区切り：本文の幅ちょうどで切りそろえる（はみ出さない、一字下げもしない） */
+.entry-content p.dots { white-space: nowrap; overflow: hidden; text-indent: 0 !important; }
 .letter { margin: 2em 0; font-style: italic; }
 /* 手紙：便箋のような薄い罫線。行の高さ（1.8em）ごとに線を引き、段落のあいだもちょうど 1 行分あける */
 .letter {
