@@ -99,7 +99,7 @@ article[lang="zh-Hans"] .letter {
 /* 固定ページ（About など） */
 .page .entry-content { text-align: center; font-style: italic; font-family: "Courier New", Courier, monospace; font-size: 1.25em; }
 .page .entry-content p { margin: 0; text-wrap: balance; }
-.about-img { display: block; width: 107px; max-width: 27%; height: auto; margin: 0 auto 1.8em; }  /* About の絵：中央に */  /* 1行ずつの段落。折り返すときは長さをそろえる */
+.about-img { display: block; width: 134px; max-width: 34%; height: auto; margin: 0 auto 1.8em; }  /* About の絵：中央に */  /* 1行ずつの段落。折り返すときは長さをそろえる */
 
 /* 目次 */
 .contents { list-style: none; max-width: 32em; margin: 1.5em auto 0; padding: 0; }
