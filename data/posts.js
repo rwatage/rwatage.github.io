@@ -254,7 +254,7 @@ window.PAGES = [
  {
   "slug": "about",
   "title": "About",
-  "content": "<img class=\"about-img\" src=\"images/about.png\" alt=\"\" width=\"480\" height=\"579\">\n<p>God is not in time but beyond it,</p>\n<p>in the eternal present of His being.</p>\n<p>Meanwhile, you are nothing but a captive of time.</p>\n<p>And returning were as tedious as go over.</p>"
+  "content": "<img class=\"about-img\" src=\"images/about.png\" alt=\"\" width=\"480\" height=\"579\">\n<p>God is not in time but beyond it,</p>\n<p>in the eternal present of His being.</p>\n<p>Meanwhile, you are nothing but a captive of time.</p>"
  }
 ];
 
