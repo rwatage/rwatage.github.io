@@ -76,7 +76,7 @@
     return (notes.length ? '<ol class="ja-notes">' + notes.map(function (n, i) {
         return '<li><button type="button" data-note-back="' + (i + 1) + '" aria-label="本文の注' + (i + 1) + 'へ戻る">' + (i + 1) + ".</button><span>" + n + "</span></li>";
       }).join("") + "</ol>" : "") +
-      '<p class="ai-note">※AIにより翻訳</p>';
+      '<p class="ai-note">※AI翻訳・著者校正</p>';
   }
   // 本文の注番号を、押すと注へ移動するボタンにする
   function linkNotes(html) {
